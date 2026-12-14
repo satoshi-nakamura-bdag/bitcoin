@@ -1,0 +1,29 @@
+name: XBT2 Genesis Tool Tests
+
+on:
+  push:
+    branches:
+      - xbt2-dev
+    paths:
+      - "contrib/xbt2/**"
+      - ".github/workflows/xbt2-genesis-tool.yml"
+  pull_request:
+    paths:
+      - "contrib/xbt2/**"
+      - ".github/workflows/xbt2-genesis-tool.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  genesis-tool:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run XBT2 genesis generator tests
+        run: python -m unittest contrib/xbt2/test_genesis.py
