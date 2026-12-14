@@ -39,21 +39,16 @@ private:
  */
 std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const ChainType chain);
 
-/**
- *Set the arguments for chainparams
- */
+/** Set the arguments for chainparams. */
 void SetupChainParamsBaseOptions(ArgsManager& argsman);
 
-/**
- * Return the currently selected parameters. This won't change after app
- * startup, except for unit tests.
- */
+/** Return the currently selected parameters. */
 const CBaseChainParams& BaseParams();
 
-/** Sets the params returned by Params() to those for the given chain. */
+/** Sets the params returned by BaseParams() to those for the given chain. */
 void SelectBaseParams(const ChainType chain);
 
-/** List of possible chain / network names  */
-#define LIST_CHAIN_NAMES "main, test, testnet4, signet, regtest"
+/** List of possible chain / network names. */
+#define LIST_CHAIN_NAMES "main, test, testnet4, signet, regtest, xbt2, xbt2-test"
 
 #endif // BITCOIN_CHAINPARAMSBASE_H
