@@ -7,6 +7,7 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 
 enum class ChainType {
     MAIN,
@@ -14,6 +15,8 @@ enum class ChainType {
     SIGNET,
     REGTEST,
     TESTNET4,
+    XBT2,
+    XBT2_TEST,
 };
 
 std::string ChainTypeToString(ChainType chain);
