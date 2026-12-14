@@ -40,6 +40,23 @@ class GenesisGeneratorTests(unittest.TestCase):
         self.assertEqual(expected, GENESIS.sha256d(payload))
         self.assertEqual(len(expected), 32)
 
+    def test_candidate_meets_easy_target(self):
+        import argparse
+        args = argparse.Namespace(
+            timestamp=GENESIS.GENESIS_TIMESTAMP,
+            time=1_800_000_000,
+            bits=0x207fffff,
+            version=1,
+            reward_sats=5_000_000_000,
+            output_script_hex="6a",
+            start_nonce=0,
+            max_tries=100,
+        )
+        result = GENESIS.mine(args)
+        digest = bytes.fromhex(result["block_hash"])[::-1]
+        target = GENESIS.compact_target(args.bits)
+        self.assertLessEqual(int.from_bytes(digest, "little"), target)
+
 
 if __name__ == "__main__":
     unittest.main()
