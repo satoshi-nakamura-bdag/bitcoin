@@ -230,6 +230,9 @@ std::unique_ptr<const CChainParams> CreateChainParams(const ArgsManager& args, c
         ReadRegTestArgs(args, opts);
         return CChainParams::RegTest(opts);
     }
+    case ChainType::XBT2:
+    case ChainType::XBT2_TEST:
+        throw std::runtime_error("XBT2 chain parameters are not implemented yet; refusing to start with Bitcoin consensus parameters.");
     }
     assert(false);
 }
