@@ -13,6 +13,9 @@ import struct
 import sys
 
 
+GENESIS_TIMESTAMP = "Bitcoinknots-XBTC2- Second Chance"
+
+
 def sha256d(data: bytes) -> bytes:
     return hashlib.sha256(hashlib.sha256(data).digest()).digest()
 
@@ -125,7 +128,7 @@ def mine(args: argparse.Namespace) -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--timestamp", default="Bitcoinknots-XBTC2- Second Chance")
+    parser.add_argument("--timestamp", default=GENESIS_TIMESTAMP)
     parser.add_argument("--time", type=lambda x: int(x, 0), required=True, help="Unix timestamp")
     parser.add_argument("--bits", type=lambda x: int(x, 0), required=True, help="Compact PoW target")
     parser.add_argument("--version", type=int, default=1)
