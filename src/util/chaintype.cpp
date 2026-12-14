@@ -21,6 +21,10 @@ std::string ChainTypeToString(ChainType chain)
         return "signet";
     case ChainType::REGTEST:
         return "regtest";
+    case ChainType::XBT2:
+        return "xbt2";
+    case ChainType::XBT2_TEST:
+        return "xbt2-test";
     }
     assert(false);
 }
@@ -37,6 +41,10 @@ std::optional<ChainType> ChainTypeFromString(std::string_view chain)
         return ChainType::SIGNET;
     } else if (chain == "regtest") {
         return ChainType::REGTEST;
+    } else if (chain == "xbt2") {
+        return ChainType::XBT2;
+    } else if (chain == "xbt2-test") {
+        return ChainType::XBT2_TEST;
     } else {
         return std::nullopt;
     }
