@@ -1,74 +1,34 @@
-Bitcoin Knots
-=============
+BitcoinKnots XBT2
+=================
 
-https://bitcoinknots.org
+**An independent Bitcoin-based blockchain derived from Bitcoin Knots.**
 
-For an immediately usable, binary version of the Bitcoin Knots software, see
-the website.
+XBT2 is a separate network project. It is not Bitcoin mainnet, and the XBT2
+network must not connect to Bitcoin peers or reuse Bitcoin mainnet chain data.
 
-What is Bitcoin Knots?
-----------------------
+## Project status
 
-Bitcoin Knots connects to the Bitcoin peer-to-peer network to download and fully
-validate blocks and transactions. It also includes a wallet and graphical user
-interface, which can be optionally built.
+This repository currently contains the upstream Bitcoin Knots source baseline.
+The XBT2 network conversion is in progress. A new genesis block, network
+parameters, address formats, seed infrastructure, and consensus configuration
+must be implemented and tested before any public testnet or mainnet launch.
 
-Further information about Bitcoin Knots is available in the [doc folder](/doc).
+See [the XBT2 network specification](doc/XBT2_NETWORK_SPEC.md) for the
+isolation requirements and implementation sequence.
 
-License
--------
+## Upstream
 
-Bitcoin Knots is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see https://opensource.org/licenses/MIT.
+XBT2 is derived from [Bitcoin Knots](https://github.com/bitcoinknots/bitcoin).
+Upstream copyright notices and the MIT license are preserved. See [COPYING](COPYING).
 
-Development Process
--------------------
+## Security notice
 
-Development generally takes place using pull requests opened on the
-[Bitcoin Knots GitHub](https://github.com/bitcoinknots/bitcoin) for review and consideration.
-When accepted, you are expected to maintain the submitted branch in your own
-repository, and it will be automatically merged into new releases of Knots.
+Do not use this experimental code to store or transfer funds. Network
+parameters and genesis configuration are not yet finalized. No mainnet launch
+or production readiness is claimed.
 
-Most development communication occurs [on the Bitcoin Knots Discord](https://discord.gg/MwrrcAEgP8).
+## Development and testing
 
-Testing
--------
-
-Testing and code review is the bottleneck for development; we get more pull
-requests than we can review and test on short notice. Please be patient and help out by testing
-other people's pull requests, and remember this is a security-critical project where any mistake might cost people
-lots of money.
-
-### Automated Testing
-
-Developers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled during the generation of the build system) with: `ctest`. Further details on running
-and extending unit tests can be found in [/src/test/README.md](/src/test/README.md).
-
-There are also [regression and integration tests](/test), written
-in Python.
-These tests can be run (if the [test dependencies](/test) are installed) with: `build/test/functional/test_runner.py`
-(assuming `build` is your build directory).
-
-The CI (Continuous Integration) systems make sure that every pull request is built for Windows, Linux, and macOS,
-and that unit/sanity tests are run automatically.
-
-### Manual Quality Assurance (QA) Testing
-
-Changes should be tested by somebody other than the developer who wrote the
-code. This is especially important for large or high-risk changes. It is useful
-to add a test plan to the pull request description if testing the changes is
-not straightforward.
-
-Translations
-------------
-
-Changes to translations as well as new translations can be submitted to
-[Bitcoin Core's Transifex page](https://explore.transifex.com/bitcoin/bitcoin/).
-
-Translations are periodically pulled from Transifex and merged into the git repository. See the
-[translation process](doc/translation_process.md) for details on how this works.
-
-**Important**: We do not accept translation changes as GitHub pull requests because the next
-pull from Transifex would automatically overwrite them again.
+This project is security-critical. Consensus and network changes require
+independent review, reproducible builds, unit tests, functional tests, and
+multi-node isolation tests before release.
