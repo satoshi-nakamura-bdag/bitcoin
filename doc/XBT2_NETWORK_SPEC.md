@@ -10,6 +10,17 @@
 - Network model: independent Bitcoin-derived UTXO blockchain.
 - XBT2 must not share Bitcoin mainnet chain identity, peer discovery, data directories, or genesis block.
 
+## 1.1 Current implementation status
+
+The development branch currently contains the following preliminary wiring:
+
+- The command-line chain-name parser recognizes `xbt2` and `xbt2-test`.
+- Base parameter selection reserves the `xbt2` and `xbt2-test` data-directory suffixes and the proposed RPC ports.
+- The network identity header defines the proposed P2P/RPC ports and Bech32 HRPs.
+- Chain construction deliberately fails closed for both XBT2 names until independent consensus and genesis parameters are implemented. This prevents accidental startup with inherited Bitcoin parameters.
+
+These changes are scaffolding only. They do not create a working XBT2 node, genesis block, testnet, or mainnet. No build or test result is claimed.
+
 ## 2. Network isolation requirements
 
 The following values are reserved as an initial proposal and must be verified against every supported platform and test environment before implementation is considered complete.
