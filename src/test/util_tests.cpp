@@ -16,6 +16,7 @@
 #include <uint256.h>
 #include <util/bitdeque.h>
 #include <util/byte_units.h>
+#include <util/chaintype.h>
 #include <util/fs.h>
 #include <util/fs_helpers.h>
 #include <util/moneystr.h>
@@ -2360,6 +2361,21 @@ BOOST_AUTO_TEST_CASE(test_ModifyRWConfigFile)
     BOOST_CHECK_EQUAL(CheckModifyRWConfigFile(cs, "a=b\n[group]\nab=bc\nGARBAGE\nd=e"), "[INVALID]\n# Error parsing line 4: GARBAGE\n#a=b\n#[group]\n#ab=bc\n#GARBAGE\n#d=e");
     cs["ab"] = "x";
     BOOST_CHECK_EQUAL(CheckModifyRWConfigFile(cs, "a=b\n[group]\nab=bc\nGARBAGE\nd=e"), "ab=x\n[INVALID]\n# Error parsing line 4: GARBAGE\n#a=b\n#[group]\n#ab=bc\n#GARBAGE\n#d=e");
+}
+
+
+BOOST_AUTO_TEST_CASE(xbt2_chain_type_test)
+{
+    BOOST_CHECK_EQUAL(ChainTypeToString(ChainType::XBT2), "xbt2");
+    BOOST_CHECK_EQUAL(ChainTypeToString(ChainType::XBT2_TEST), "xbt2-test");
+
+    BOOST_CHECK(ChainTypeFromString("xbt2") == ChainType::XBT2);
+    BOOST_CHECK(ChainTypeFromString("xbt2-test") == ChainType::XBT2_TEST);
+
+    BOOST_CHECK(ChainTypeFromString("main") == ChainType::MAIN);
+    BOOST_CHECK(ChainTypeFromString("test") == ChainType::TESTNET);
+    BOOST_CHECK(!ChainTypeFromString("xbt2-main"));
+    BOOST_CHECK(!ChainTypeFromString("xbt2test"));
 }
 
 BOOST_AUTO_TEST_CASE(ceil_div_test)
