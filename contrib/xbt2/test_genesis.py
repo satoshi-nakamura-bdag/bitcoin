@@ -13,7 +13,7 @@ SPEC.loader.exec_module(GENESIS)
 
 class GenesisGeneratorTests(unittest.TestCase):
     def test_required_timestamp_is_preserved(self):
-        self.assertEqual("Bitcoinknots-XBTC2- Second Chance",
+        self.assertEqual(GENESIS.GENESIS_TIMESTAMP,
                          "Bitcoinknots-XBTC2- Second Chance")
 
     def test_compact_target_decodes(self):
